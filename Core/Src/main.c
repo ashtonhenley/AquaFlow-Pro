@@ -41,13 +41,12 @@
 
 /* Private variables ---------------------------------------------------------*/
 ADC_HandleTypeDef hadc1;
-
 I2C_HandleTypeDef hi2c1;
-
 UART_HandleTypeDef huart2;
 
-/* USER CODE BEGIN PV */
 
+/* USER CODE BEGIN PV */
+uint16_t adc1_val = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -82,7 +81,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-
+  HAL_ADC_Start_DMA(&hadc1, pData, Length);
   /* USER CODE END Init */
 
   /* Configure the system clock */
